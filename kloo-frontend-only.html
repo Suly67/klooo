@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kloo - Buy and Sell Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85A2A;
+            --secondary: #1F2937;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg: #F5F5F5;
+            --surface: #FFFFFF;
+            --text: #1F2937;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            cursor: pointer;
+            letter-spacing: -0.02em;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(9, 177, 186, 0.1);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 0.3rem;
+            background: var(--bg);
+            padding: 0.3rem;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+            color: var(--text-light);
+        }
+
+        .lang-btn.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #E0F7FA 0%, #B2EBF2 100%);
+            padding: 4rem 2rem;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        /* Categories */
+        .categories {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .category-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .category-count {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Products */
+        .products {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 8px 24px var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: var(--bg);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-favorite {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--surface);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: all 0.2s;
+        }
+
+        .product-favorite:hover {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--bg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            max-height: calc(90vh - 140px);
+            overflow-y: auto;
+        }
+
+        /* Form Styles */
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .required {
+            color: var(--danger);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(9, 177, 186, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Image Upload */
+        .image-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg);
+        }
+
+        .image-upload-area:hover,
+        .image-upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(9, 177, 186, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .upload-text {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-subtext {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .image-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .image-preview-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-preview-remove {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-preview-remove:hover {
+            background: var(--danger);
+        }
+
+        /* Options (Condition, Size, etc.) */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .option-btn {
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            text-align: center;
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .option-btn.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .price-input-wrapper {
+            position: relative;
+        }
+
+        .price-prefix {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .price-input {
+            padding-left: 2rem;
+        }
+
+        /* Modal Footer */
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-large {
+            flex: 1;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        /* My Items Section */
+        .my-items {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .items-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .items-tabs {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 0;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .my-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .my-item-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .my-item-image {
+            width: 100%;
+            height: 250px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .my-item-info {
+            padding: 1rem;
+        }
+
+        .my-item-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-sold {
+            background: rgba(156, 163, 175, 0.1);
+            color: var(--text-light);
+        }
+
+        .my-item-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            flex: 1;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            color: white;
+            margin-top: 4rem;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .footer-section h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                order: 3;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Auth Modal Specific Styles */
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .auth-content {
+            display: none;
+        }
+
+        .auth-content.active {
+            display: block;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+        }
+
+        .social-btn:hover {
+            background: var(--bg);
+            border-color: var(--primary);
+        }
+
+        .social-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .divider span {
+            padding: 0 1rem;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            padding: 0.5rem;
+        }
+
+        .password-toggle:hover {
+            color: var(--text);
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .form-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .form-checkbox label {
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .form-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-link:hover {
+            text-decoration: underline;
+        }
+
+        .text-center {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .profile-section {
+            display: none;
+            position: relative;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .profile-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .profile-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow);
+            min-width: 200px;
+            z-index: 100;
+        }
+
+        .profile-dropdown.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 0.8rem 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+            color: var(--text);
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg);
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+            color: var(--danger);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 0.5rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 107, 53, 0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">Kloo</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for items, brands, members..." data-en="Search for items, brands, members..." data-km="ស្វែងរកទំនិញ ម៉ាកយីហោ សមាជិក...">
+            </div>
+            <div class="nav-actions">
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="km">ខ្មែរ</button>
+                </div>
+                <button class="btn btn-outline" id="signInBtn" data-en="Sign In" data-km="ចូល">Sign In</button>
+                <button class="btn btn-primary" id="sellBtn" data-en="Sell Now" data-km="លក់ឥឡូវនេះ">Sell Now</button>
+                
+                <!-- Profile Section (hidden by default) -->
+                <div class="profile-section" id="profileSection">
+                    <button class="profile-btn" id="profileBtn">
+                        <div class="profile-avatar" id="profileAvatar">U</div>
+                        <span class="profile-name" id="profileName">User</span>
+                        <span>▼</span>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <button class="dropdown-item" id="myProfileBtn">
+                            <span>👤</span>
+                            <span data-en="My Profile" data-km="ប្រវត្តិរូបរបស់ខ្ញុំ">My Profile</span>
+                        </button>
+                        <button class="dropdown-item" id="myItemsBtn">
+                            <span>📦</span>
+                            <span data-en="My Items" data-km="ទំនិញរបស់ខ្ញុំ">My Items</span>
+                        </button>
+                        <button class="dropdown-item" id="myOrdersBtn">
+                            <span>🛍️</span>
+                            <span data-en="My Orders" data-km="ការបញ្ជាទិញរបស់ខ្ញុំ">My Orders</span>
+                        </button>
+                        <button class="dropdown-item" id="settingsBtn">
+                            <span>⚙️</span>
+                            <span data-en="Settings" data-km="ការកំណត់">Settings</span>
+                        </button>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item" id="logoutBtn">
+                            <span>🚪</span>
+                            <span data-en="Logout" data-km="ចាកចេញ">Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-en="Buy and sell your favorite clothes" data-km="ទិញ និងលក់សម្លៀកបំពាក់ដែលអ្នកចូលចិត្ត">Buy and sell your favorite clothes</h1>
+            <p data-en="Join the Kloo community and give your wardrobe a second life" data-km="ចូលរួមសហគមន៍ Kloo ហើយផ្តល់ជីវិតថ្មីដល់សម្លៀកបំពាក់របស់អ្នក">Join the Kloo community and give your wardrobe a second life</p>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2 class="section-title" data-en="Browse by Category" data-km="រកមើលតាមប្រភេទ">Browse by Category</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-icon">👕</div>
+                <div class="category-name" data-en="Tops" data-km="អាវ">Tops</div>
+                <div class="category-count" data-en="125K items" data-km="ទំនិញ 125K">125K items</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">👖</div>
+                <div class="category-name" data-en="Pants" data-km="ខោ">Pants</div>
+                <div class="category-count" data-en="98K items" data-km="ទំនិញ 98K">98K items</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">👗</div>
+                <div class="category-name" data-en="Dresses" data-km="រ៉ូប">Dresses</div>
+                <div class="category-count" data-en="87K items" data-km="ទំនិញ 87K">87K items</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">👟</div>
+                <div class="category-name" data-en="Shoes" data-km="ស្បែកជើង">Shoes</div>
+                <div class="category-count" data-en="156K items" data-km="ទំនិញ 156K">156K items</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">👜</div>
+                <div class="category-name" data-en="Bags" data-km="កាបូប">Bags</div>
+                <div class="category-count" data-en="64K items" data-km="ទំនិញ 64K">64K items</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🧥</div>
+                <div class="category-name" data-en="Jackets" data-km="អាវធំ">Jackets</div>
+                <div class="category-count" data-en="72K items" data-km="ទំនិញ 72K">72K items</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products">
+        <h2 class="section-title" data-en="Popular Items" data-km="ទំនិញពេញនិយម">Popular Items</h2>
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- My Items Section -->
+    <section class="my-items" id="myItemsSection" style="display: none;">
+        <div class="items-header">
+            <h2 class="section-title" data-en="My Items" data-km="ទំនិញរបស់ខ្ញុំ">My Items</h2>
+            <div class="items-tabs">
+                <button class="tab-btn active" data-tab="active" data-en="Active" data-km="សកម្ម">Active</button>
+                <button class="tab-btn" data-tab="sold" data-en="Sold" data-km="លក់ហើយ">Sold</button>
+            </div>
+        </div>
+        <div class="my-items-grid" id="myItemsGrid">
+            <!-- User's items will be displayed here -->
+        </div>
+    </section>
+
+    <!-- Add Item Modal -->
+    <div class="modal" id="addItemModal">
+        <div class="modal-content fade-in">
+            <div class="modal-header">
+                <h2 class="modal-title" data-en="Sell an Item" data-km="លក់ទំនិញ">Sell an Item</h2>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="addItemForm">
+                    <!-- Photos Section -->
+                    <div class="form-section">
+                        <div class="form-section-title" data-en="Photos" data-km="រូបភាព">Photos</div>
+                        <div class="image-upload-area" id="imageUploadArea">
+                            <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+                            <div class="upload-icon">📷</div>
+                            <div class="upload-text" data-en="Add up to 20 photos" data-km="បន្ថែមរូបភាពរហូតដល់ 20">Add up to 20 photos</div>
+                            <div class="upload-subtext" data-en="or drag and drop" data-km="ឬអូសនិងទម្លាក់">or drag and drop</div>
+                        </div>
+                        <div class="image-preview-grid" id="imagePreviewGrid"></div>
+                    </div>
+
+                    <!-- Item Details -->
+                    <div class="form-section">
+                        <div class="form-section-title" data-en="Item Details" data-km="ព័ត៌មានលម្អិតអំពីទំនិញ">Item Details</div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label class="form-label" data-en="Title" data-km="ចំណងជើង">Title <span class="required">*</span></label>
+                                <input type="text" class="form-input" id="itemTitle" required data-en-placeholder="e.g., Vintage Levi's Jeans" data-km-placeholder="ឧ. ខោ Jean Levi's បុរាណ">
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label" data-en="Description" data-km="ការពិពណ៌នា">Description <span class="required">*</span></label>
+                                <textarea class="form-textarea" id="itemDescription" required data-en-placeholder="Describe your item..." data-km-placeholder="ពិពណ៌នាអំពីទំនិញរបស់អ្នក..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-en="Category" data-km="ប្រភេទ">Category <span class="required">*</span></label>
+                                <select class="form-select" id="itemCategory" required>
+                                    <option value="" data-en="Select category" data-km="ជ្រើសរើសប្រភេទ">Select category</option>
+                                    <option value="tops" data-en="Tops" data-km="អាវ">Tops</option>
+                                    <option value="pants" data-en="Pants" data-km="ខោ">Pants</option>
+                                    <option value="dresses" data-en="Dresses" data-km="រ៉ូប">Dresses</option>
+                                    <option value="shoes" data-en="Shoes" data-km="ស្បែកជើង">Shoes</option>
+                                    <option value="bags" data-en="Bags" data-km="កាបូប">Bags</option>
+                                    <option value="jackets" data-en="Jackets" data-km="អាវធំ">Jackets</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-en="Brand" data-km="ម៉ាកយីហោ">Brand</label>
+                                <input type="text" class="form-input" id="itemBrand" data-en-placeholder="e.g., Zara, H&M" data-km-placeholder="ឧ. Zara, H&M">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Condition -->
+                    <div class="form-section">
+                        <div class="form-section-title" data-en="Condition" data-km="លក្ខខណ្ឌ">Condition <span class="required">*</span></div>
+                        <div class="options-grid">
+                            <button type="button" class="option-btn" data-condition="new" data-en="New with tags" data-km="ថ្មីមានស្លាក">New with tags</button>
+                            <button type="button" class="option-btn" data-condition="like-new" data-en="Like new" data-km="ដូចថ្មី">Like new</button>
+                            <button type="button" class="option-btn" data-condition="good" data-en="Good" data-km="ល្អ">Good</button>
+                            <button type="button" class="option-btn" data-condition="fair" data-en="Fair" data-km="មធ្យម">Fair</button>
+                            <button type="button" class="option-btn" data-condition="poor" data-en="Well worn" data-km="ប្រើច្រើន">Well worn</button>
+                        </div>
+                        <input type="hidden" id="itemCondition" required>
+                    </div>
+
+                    <!-- Size -->
+                    <div class="form-section">
+                        <div class="form-section-title" data-en="Size" data-km="ទំហំ">Size</div>
+                        <div class="options-grid">
+                            <button type="button" class="option-btn" data-size="xs">XS</button>
+                            <button type="button" class="option-btn" data-size="s">S</button>
+                            <button type="button" class="option-btn" data-size="m">M</button>
+                            <button type="button" class="option-btn" data-size="l">L</button>
+                            <button type="button" class="option-btn" data-size="xl">XL</button>
+                            <button type="button" class="option-btn" data-size="xxl">XXL</button>
+                        </div>
+                        <input type="hidden" id="itemSize">
+                    </div>
+
+                    <!-- Color -->
+                    <div class="form-section">
+                        <div class="form-section-title" data-en="Color" data-km="ពណ៌">Color</div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <select class="form-select" id="itemColor">
+                                    <option value="" data-en="Select color" data-km="ជ្រើសរើសពណ៌">Select color</option>
+                                    <option value="black" data-en="Black" data-km="ខ្មៅ">Black</option>
+                                    <option value="white" data-en="White" data-km="ស">White</option>
+                                    <option value="gray" data-en="Gray" data-km="ប្រផេះ">Gray</option>
+                                    <option value="red" data-en="Red" data-km="ក្រហម">Red</option>
+                                    <option value="blue" data-en="Blue" data-km="ខៀវ">Blue</option>
+                                    <option value="green" data-en="Green" data-km="បៃតង">Green</option>
+                                    <option value="yellow" data-en="Yellow" data-km="លឿង">Yellow</option>
+                                    <option value="pink" data-en="Pink" data-km="ផ្កាឈូក">Pink</option>
+                                    <option value="multicolor" data-en="Multicolor" data-km="ច្រើនពណ៌">Multicolor</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="form-section">
+                        <div class="form-section-title" data-en="Price" data-km="តម្លៃ">Price <span class="required">*</span></div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" data-en="Your price" data-km="តម្លៃរបស់អ្នក">Your price</label>
+                                <div class="price-input-wrapper">
+                                    <span class="price-prefix">$</span>
+                                    <input type="number" class="form-input price-input" id="itemPrice" min="0" step="0.01" required data-en-placeholder="0.00" data-km-placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-en="Service fee (12%)" data-km="ថ្លៃសេវា (12%)">Service fee (12%)</label>
+                                <input type="text" class="form-input" id="serviceFee" readonly value="$0.00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping -->
+                    <div class="form-section">
+                        <div class="form-section-title" data-en="Shipping" data-km="ការដឹកជញ្ជូន">Shipping</div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label class="form-label" data-en="Shipping cost" data-km="ថ្លៃដឹកជញ្ជូន">Shipping cost</label>
+                                <select class="form-select" id="shippingCost">
+                                    <option value="0" data-en="Free shipping" data-km="ដឹកជញ្ជូនដោយឥតគិតថ្លៃ">Free shipping</option>
+                                    <option value="5" data-en="$5 - Standard" data-km="$5 - ស្តង់ដារ">$5 - Standard</option>
+                                    <option value="10" data-en="$10 - Express" data-km="$10 - លឿន">$10 - Express</option>
+                                    <option value="custom" data-en="Custom price" data-km="តម្លៃផ្ទាល់ខ្លួន">Custom price</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-large" id="cancelBtn" data-en="Cancel" data-km="បោះបង់">Cancel</button>
+                <button type="submit" form="addItemForm" class="btn btn-primary btn-large" data-en="Upload Item" data-km="ផ្ទុកទំនិញឡើង">Upload Item</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Sign In / Sign Up) -->
+    <div class="modal" id="authModal">
+        <div class="modal-content fade-in" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2 class="modal-title" data-en="Welcome to Kloo" data-km="សូមស្វាគមន៍មកកាន់ Kloo">Welcome to Kloo</h2>
+                <button class="modal-close" id="closeAuthModal">×</button>
+            </div>
+            <div class="modal-body">
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="signin" data-en="Sign In" data-km="ចូល">Sign In</button>
+                    <button class="auth-tab" data-tab="signup" data-en="Sign Up" data-km="ចុះឈ្មោះ">Sign Up</button>
+                </div>
+
+                <!-- Sign In Content -->
+                <div class="auth-content active" id="signinContent">
+                    <div class="social-login">
+                        <button class="social-btn" id="googleSignIn">
+                            <span>🔵</span>
+                            <span data-en="Continue with Google" data-km="បន្តជាមួយ Google">Continue with Google</span>
+                        </button>
+                        <button class="social-btn" id="facebookSignIn">
+                            <span>🔷</span>
+                            <span data-en="Continue with Facebook" data-km="បន្តជាមួយ Facebook">Continue with Facebook</span>
+                        </button>
+                    </div>
+
+                    <div class="divider">
+                        <span data-en="or" data-km="ឬ">or</span>
+                    </div>
+
+                    <form id="signinForm">
+                        <div class="form-group">
+                            <label class="form-label" data-en="Email" data-km="អ៊ីមែល">Email</label>
+                            <input type="email" class="form-input" id="signinEmail" required data-en-placeholder="your@email.com" data-km-placeholder="អ៊ីមែលរបស់អ្នក">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-en="Password" data-km="ពាក្យសម្ងាត់">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-input" id="signinPassword" required data-en-placeholder="Enter your password" data-km-placeholder="បញ្ចូលពាក្យសម្ងាត់">
+                                <button type="button" class="password-toggle" data-target="signinPassword">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe" data-en="Remember me" data-km="ចងចាំខ្ញុំ">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" data-en="Sign In" data-km="ចូល">Sign In</button>
+                        <div class="text-center">
+                            <a href="#" class="form-link" data-en="Forgot password?" data-km="ភ្លេចពាក្យសម្ងាត់?">Forgot password?</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sign Up Content -->
+                <div class="auth-content" id="signupContent">
+                    <div class="social-login">
+                        <button class="social-btn" id="googleSignUp">
+                            <span>🔵</span>
+                            <span data-en="Continue with Google" data-km="បន្តជាមួយ Google">Continue with Google</span>
+                        </button>
+                        <button class="social-btn" id="facebookSignUp">
+                            <span>🔷</span>
+                            <span data-en="Continue with Facebook" data-km="បន្តជាមួយ Facebook">Continue with Facebook</span>
+                        </button>
+                    </div>
+
+                    <div class="divider">
+                        <span data-en="or" data-km="ឬ">or</span>
+                    </div>
+
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label class="form-label" data-en="Full Name" data-km="ឈ្មោះពេញ">Full Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="signupName" required data-en-placeholder="John Doe" data-km-placeholder="ឈ្មោះរបស់អ្នក">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-en="Email" data-km="អ៊ីមែល">Email <span class="required">*</span></label>
+                            <input type="email" class="form-input" id="signupEmail" required data-en-placeholder="your@email.com" data-km-placeholder="អ៊ីមែលរបស់អ្នក">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-en="Password" data-km="ពាក្យសម្ងាត់">Password <span class="required">*</span></label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-input" id="signupPassword" required data-en-placeholder="Create a password" data-km-placeholder="បង្កើតពាក្យសម្ងាត់">
+                                <button type="button" class="password-toggle" data-target="signupPassword">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-en="Confirm Password" data-km="បញ្ជាក់ពាក្យសម្ងាត់">Confirm Password <span class="required">*</span></label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-input" id="signupConfirmPassword" required data-en-placeholder="Confirm your password" data-km-placeholder="បញ្ជាក់ពាក្យសម្ងាត់">
+                                <button type="button" class="password-toggle" data-target="signupConfirmPassword">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <label for="agreeTerms">
+                                <span data-en="I agree to the" data-km="ខ្ញុំយល់ព្រមនឹង">I agree to the</span>
+                                <a href="#" class="form-link" data-en="Terms of Service" data-km="លក្ខខណ្ឌសេវាកម្ម">Terms of Service</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" data-en="Create Account" data-km="បង្កើតគណនី">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">Kloo</div>
+                <p class="footer-description" data-en="The secondhand fashion marketplace connecting millions of enthusiasts. Buy, sell and discover unique pieces with confidence." data-km="ទីផ្សារសម្លៀកបំពាក់ប្រើរួចដែលភ្ជាប់អ្នកចូលចិត្តរាប់លាននាក់។ ទិញ លក់ និងរកឃើញសម្លៀកបំពាក់ពិសេសដោយទំនុកចិត្ត។">The secondhand fashion marketplace connecting millions of enthusiasts.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kloo</h3>
+                <ul class="footer-links">
+                    <li><a href="#" data-en="About" data-km="អំពី">About</a></li>
+                    <li><a href="#" data-en="Careers" data-km="ការងារ">Careers</a></li>
+                    <li><a href="#" data-en="Press" data-km="ព័ត៌មាន">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Help" data-km="ជំនួយ">Help</h3>
+                <ul class="footer-links">
+                    <li><a href="#" data-en="Help Center" data-km="មជ្ឈមណ្ឌលជំនួយ">Help Center</a></li>
+                    <li><a href="#" data-en="How to Sell" data-km="របៀបលក់">How to Sell</a></li>
+                    <li><a href="#" data-en="Safety" data-km="សុវត្ថិភាព">Safety</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Legal" data-km="ច្បាប់">Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="#" data-en="Terms" data-km="លក្ខខណ្ឌ">Terms</a></li>
+                    <li><a href="#" data-en="Privacy" data-km="ឯកជនភាព">Privacy</a></li>
+                    <li><a href="#" data-en="Cookies" data-km="ខូគី">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-en="© 2026 Kloo. All rights reserved. Made with ❤️ in Cambodia" data-km="© 2026 Kloo។ រក្សាសិទ្ធិគ្រប់យ៉ាង។ ផលិតដោយ ❤️ នៅកម្ពុជា">© 2026 Kloo. All rights reserved. Made with ❤️ in Cambodia</p>
+        </div>
+    </footer>
+
+    <script>
+        // Currency conversion
+        const USD_TO_KHR = 4100;
+        
+        function convertToRiel(usdPrice) {
+            return (usdPrice * USD_TO_KHR).toLocaleString('en-US');
+        }
+        
+        // Language Management
+        let currentLang = 'en';
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            document.querySelectorAll('[data-en][data-km]').forEach(element => {
+                const text = element.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = text;
+                    } else if (element.tagName === 'OPTION') {
+                        element.textContent = text;
+                    } else {
+                        element.textContent = text;
+                    }
+                }
+            });
+
+            // Update placeholder attributes for form inputs
+            document.querySelectorAll(`[data-${lang}-placeholder]`).forEach(element => {
+                element.placeholder = element.getAttribute(`data-${lang}-placeholder`);
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                switchLanguage(this.getAttribute('data-lang'));
+            });
+        });
+
+        // Sample Products Data
+        const sampleProducts = [
+            { id: 1, title: 'Vintage Levi\'s Jeans', price: 45, brand: 'Levi\'s', size: '32', icon: '👖', bg: '#E8EAF6' },
+            { id: 2, title: 'Zara Summer Dress', price: 38, brand: 'Zara', size: 'S', icon: '👗', bg: '#FCE4EC' },
+            { id: 3, title: 'Nike Air Force 1', price: 79, brand: 'Nike', size: '42', icon: '👟', bg: '#E0F2F1' },
+            { id: 4, title: 'H&M White T-Shirt', price: 12, brand: 'H&M', size: 'M', icon: '👕', bg: '#FFF3E0' },
+            { id: 5, title: 'Mango Leather Bag', price: 55, brand: 'Mango', size: 'One Size', icon: '👜', bg: '#F3E5F5' },
+            { id: 6, title: 'Denim Jacket', price: 32, brand: 'Pull & Bear', size: 'L', icon: '🧥', bg: '#FFF9C4' },
+            { id: 7, title: 'Black Heels', price: 29, brand: 'Bershka', size: '38', icon: '👠', bg: '#FFEBEE' },
+            { id: 8, title: 'Adidas Cap', price: 15, brand: 'Adidas', size: 'Adjustable', icon: '🧢', bg: '#E8F5E9' }
+        ];
+
+        // Render Sample Products
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            
+            sampleProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                const rielPrice = convertToRiel(product.price);
+                card.innerHTML = `
+                    <div class="product-image" style="background: ${product.bg}">
+                        <div style="font-size: 4rem;">${product.icon}</div>
+                        <button class="product-favorite">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-price">
+                            $${product.price}
+                            <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.25rem;">៛${rielPrice}</div>
+                        </div>
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-meta">
+                            <span>${product.brand}</span>
+                            <span>Size ${product.size}</span>
+                        </div>
+                    </div>
+                `;
+                
+                card.querySelector('.product-favorite').addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.textContent = this.textContent === '♡' ? '❤️' : '♡';
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        renderProducts();
+
+        // Modal Management
+        const modal = document.getElementById('addItemModal');
+        const sellBtn = document.getElementById('sellBtn');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+
+        function openModal() {
+            // Check if user is authenticated
+            if (!currentUser) {
+                // Show login prompt
+                alert('Please sign in to sell items on Kloo!');
+                // Focus on sign in button
+                const signInBtn = document.getElementById('signInBtn');
+                if (signInBtn) {
+                    signInBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    signInBtn.style.animation = 'pulse 0.5s ease';
+                    setTimeout(() => {
+                        signInBtn.style.animation = '';
+                    }, 500);
+                }
+                return;
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModalFn() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            resetForm();
+        }
+
+        sellBtn.addEventListener('click', openModal);
+        closeModal.addEventListener('click', closeModalFn);
+        cancelBtn.addEventListener('click', closeModalFn);
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModalFn();
+            }
+        });
+
+        // Image Upload
+        const imageUploadArea = document.getElementById('imageUploadArea');
+        const imageInput = document.getElementById('imageInput');
+        const imagePreviewGrid = document.getElementById('imagePreviewGrid');
+        let uploadedImages = [];
+
+        imageUploadArea.addEventListener('click', () => imageInput.click());
+
+        imageInput.addEventListener('change', function(e) {
+            handleFiles(e.target.files);
+        });
+
+        imageUploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+
+        imageUploadArea.addEventListener('dragleave', function() {
+            this.classList.remove('dragover');
+        });
+
+        imageUploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        function handleFiles(files) {
+            if (uploadedImages.length + files.length > 20) {
+                alert('Maximum 20 images allowed');
+                return;
+            }
+
+            Array.from(files).forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        uploadedImages.push(e.target.result);
+                        renderImagePreviews();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function renderImagePreviews() {
+            imagePreviewGrid.innerHTML = '';
+            uploadedImages.forEach((img, index) => {
+                const div = document.createElement('div');
+                div.className = 'image-preview-item';
+                div.innerHTML = `
+                    <img src="${img}" alt="Preview ${index + 1}">
+                    <button class="image-preview-remove" data-index="${index}">×</button>
+                `;
+                imagePreviewGrid.appendChild(div);
+            });
+
+            document.querySelectorAll('.image-preview-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    uploadedImages.splice(index, 1);
+                    renderImagePreviews();
+                });
+            });
+        }
+
+        // Condition Selection
+        document.querySelectorAll('[data-condition]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('[data-condition]').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('itemCondition').value = this.getAttribute('data-condition');
+            });
+        });
+
+        // Size Selection
+        document.querySelectorAll('[data-size]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('itemSize').value = this.getAttribute('data-size');
+            });
+        });
+
+        // Price Calculation
+        const priceInput = document.getElementById('itemPrice');
+        const serviceFeeInput = document.getElementById('serviceFee');
+
+        priceInput.addEventListener('input', function() {
+            const price = parseFloat(this.value) || 0;
+            const fee = (price * 0.12).toFixed(2);
+            serviceFeeInput.value = `$${fee}`;
+        });
+
+        // Form Submission
+        const addItemForm = document.getElementById('addItemForm');
+        let userItems = [];
+
+        addItemForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (uploadedImages.length === 0) {
+                alert('Please add at least one photo');
+                return;
+            }
+
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('itemTitle').value,
+                description: document.getElementById('itemDescription').value,
+                category: document.getElementById('itemCategory').value,
+                brand: document.getElementById('itemBrand').value,
+                condition: document.getElementById('itemCondition').value,
+                size: document.getElementById('itemSize').value,
+                color: document.getElementById('itemColor').value,
+                price: parseFloat(document.getElementById('itemPrice').value),
+                shipping: document.getElementById('shippingCost').value,
+                images: [...uploadedImages],
+                status: 'active',
+                createdAt: new Date().toISOString()
+            };
+
+            userItems.push(newItem);
+            closeModalFn();
+            showMyItems();
+            renderMyItems();
+            
+            alert('Item uploaded successfully!');
+        });
+
+        function resetForm() {
+            addItemForm.reset();
+            uploadedImages = [];
+            renderImagePreviews();
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            serviceFeeInput.value = '$0.00';
+        }
+
+        // My Items Management
+        function showMyItems() {
+            document.getElementById('myItemsSection').style.display = 'block';
+            document.getElementById('myItemsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderMyItems(filter = 'active') {
+            const grid = document.getElementById('myItemsGrid');
+            grid.innerHTML = '';
+
+            const filteredItems = userItems.filter(item => item.status === filter);
+
+            if (filteredItems.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-light); padding: 2rem;">No items yet</p>`;
+                return;
+            }
+
+            filteredItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'my-item-card';
+                
+                // Get category icon
+                const categoryIcons = {
+                    'tops': '👕',
+                    'pants': '👖',
+                    'dresses': '👗',
+                    'shoes': '👟',
+                    'bags': '👜',
+                    'jackets': '🧥'
+                };
+                
+                const itemRiel = convertToRiel(item.price);
+                card.innerHTML = `
+                    <div class="my-item-image">
+                        ${item.images[0] ? `<img src="${item.images[0]}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;">` : categoryIcons[item.category] || '📦'}
+                    </div>
+                    <div class="my-item-info">
+                        <span class="my-item-status status-${item.status}">${item.status === 'active' ? (currentLang === 'en' ? 'Active' : 'សកម្ម') : (currentLang === 'en' ? 'Sold' : 'លក់ហើយ')}</span>
+                        <div class="product-price">
+                            $${item.price}
+                            <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.25rem;">៛${itemRiel}</div>
+                        </div>
+                        <div class="product-title">${item.title}</div>
+                        <div class="my-item-actions">
+                            <button class="btn btn-outline btn-small" onclick="editItem(${item.id})" data-en="Edit" data-km="កែសម្រួល">${currentLang === 'en' ? 'Edit' : 'កែសម្រួល'}</button>
+                            <button class="btn btn-secondary btn-small" onclick="deleteItem(${item.id})" data-en="Delete" data-km="លុប">${currentLang === 'en' ? 'Delete' : 'លុប'}</button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderMyItems(this.getAttribute('data-tab'));
+            });
+        });
+
+        // Item Actions
+        window.editItem = function(id) {
+            const item = userItems.find(i => i.id === id);
+            if (item) {
+                alert(`Edit item: ${item.title} (This would open edit modal)`);
+            }
+        };
+
+        window.deleteItem = function(id) {
+            if (confirm(currentLang === 'en' ? 'Are you sure you want to delete this item?' : 'តើអ្នកប្រាកដថាចង់លុបទំនិញនេះទេ?')) {
+                userItems = userItems.filter(i => i.id !== id);
+                renderMyItems(document.querySelector('.tab-btn.active').getAttribute('data-tab'));
+            }
+        };
+
+        // Authentication System
+        let currentUser = null;
+        const users = []; // In production, this would be in a database
+
+        // Auth Modal Management
+        const authModal = document.getElementById('authModal');
+        const signInBtn = document.getElementById('signInBtn');
+        const closeAuthModal = document.getElementById('closeAuthModal');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authContents = document.querySelectorAll('.auth-content');
+        const profileSection = document.getElementById('profileSection');
+        const profileBtn = document.getElementById('profileBtn');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        function openAuthModal() {
+            authModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModalFn() {
+            authModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        signInBtn.addEventListener('click', openAuthModal);
+        closeAuthModal.addEventListener('click', closeAuthModalFn);
+
+        authModal.addEventListener('click', function(e) {
+            if (e.target === authModal) {
+                closeAuthModalFn();
+            }
+        });
+
+        // Auth Tabs Switching
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                authTabs.forEach(t => t.classList.remove('active'));
+                authContents.forEach(c => c.classList.remove('active'));
+                
+                this.classList.add('active');
+                const tabName = this.getAttribute('data-tab');
+                document.getElementById(`${tabName}Content`).classList.add('active');
+            });
+        });
+
+        // Password Toggle
+        document.querySelectorAll('.password-toggle').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.textContent = '👁️‍🗨️';
+                } else {
+                    input.type = 'password';
+                    this.textContent = '👁️';
+                }
+            });
+        });
+
+        // Sign In Form
+        const signinForm = document.getElementById('signinForm');
+        signinForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('signinEmail').value;
+            const password = document.getElementById('signinPassword').value;
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                loginUser();
+                closeAuthModalFn();
+                alert(currentLang === 'en' ? 'Welcome back!' : 'សូមស្វាគមន៍ត្រឡប់មកវិញ!');
+            } else {
+                alert(currentLang === 'en' ? 'Invalid email or password' : 'អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ');
+            }
+        });
+
+        // Sign Up Form
+        const signupForm = document.getElementById('signupForm');
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert(currentLang === 'en' ? 'Passwords do not match' : 'ពាក្យសម្ងាត់មិនត្រូវគ្នា');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert(currentLang === 'en' ? 'Password must be at least 6 characters' : 'ពាក្យសម្ងាត់ត្រូវតែមានយ៉ាងហោចណាស់ 6 តួអក្សរ');
+                return;
+            }
+            
+            // Check if email already exists
+            if (users.find(u => u.email === email)) {
+                alert(currentLang === 'en' ? 'Email already registered' : 'អ៊ីមែលនេះត្រូវបានចុះឈ្មោះរួចហើយ');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password, // In production, this should be hashed
+                avatar: name.charAt(0).toUpperCase(),
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            currentUser = newUser;
+            loginUser();
+            closeAuthModalFn();
+            
+            alert(currentLang === 'en' ? 'Account created successfully!' : 'បានបង្កើតគណនីដោយជោគជ័យ!');
+        });
+
+        // Social Login (Mock)
+        document.querySelectorAll('#googleSignIn, #googleSignUp, #facebookSignIn, #facebookSignUp').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert(currentLang === 'en' ? 'Social login coming soon!' : 'ការចូលតាមរយៈសង្គមនឹងមកដល់ឆាប់ៗនេះ!');
+            });
+        });
+
+        // Login User (Update UI)
+        function loginUser() {
+            // Hide sign in button, show profile
+            signInBtn.style.display = 'none';
+            profileSection.style.display = 'block';
+            
+            // Update profile info
+            document.getElementById('profileAvatar').textContent = currentUser.avatar;
+            document.getElementById('profileName').textContent = currentUser.name;
+            
+            // Store session (in production, use secure tokens)
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm(currentLang === 'en' ? 'Are you sure you want to logout?' : 'តើអ្នកប្រាកដថាចង់ចាកចេញទេ?')) {
+                currentUser = null;
+                signInBtn.style.display = 'block';
+                profileSection.style.display = 'none';
+                profileDropdown.classList.remove('active');
+                localStorage.removeItem('currentUser');
+                
+                // Hide my items section
+                document.getElementById('myItemsSection').style.display = 'none';
+                
+                alert(currentLang === 'en' ? 'Logged out successfully' : 'បានចាកចេញដោយជោគជ័យ');
+            }
+        });
+
+        // Profile Dropdown Toggle
+        profileBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            profileDropdown.classList.toggle('active');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!profileSection.contains(e.target)) {
+                profileDropdown.classList.remove('active');
+            }
+        });
+
+        // Profile Menu Actions
+        document.getElementById('myProfileBtn').addEventListener('click', function() {
+            profileDropdown.classList.remove('active');
+            alert(currentLang === 'en' ? 'Profile page coming soon!' : 'ទំព័រប្រវត្តិរូបនឹងមកដល់ឆាប់ៗនេះ!');
+        });
+
+        document.getElementById('myItemsBtn').addEventListener('click', function() {
+            profileDropdown.classList.remove('active');
+            showMyItems();
+        });
+
+        document.getElementById('myOrdersBtn').addEventListener('click', function() {
+            profileDropdown.classList.remove('active');
+            alert(currentLang === 'en' ? 'Orders page coming soon!' : 'ទំព័រការបញ្ជាទិញនឹងមកដល់ឆាប់ៗនេះ!');
+        });
+
+        document.getElementById('settingsBtn').addEventListener('click', function() {
+            profileDropdown.classList.remove('active');
+            alert(currentLang === 'en' ? 'Settings page coming soon!' : 'ទំព័រការកំណត់នឹងមកដល់ឆាប់ៗនេះ!');
+        });
+
+        // Check for existing session on page load
+        function checkSession() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                loginUser();
+            }
+        }
+
+        // Require login for selling
+        const originalOpenModal = openModal;
+        openModal = function() {
+            if (!currentUser) {
+                alert(currentLang === 'en' ? 'Please sign in to sell items' : 'សូមចូលដើម្បីលក់ទំនិញ');
+                openAuthModal();
+            } else {
+                originalOpenModal();
+            }
+        };
+
+        // Initialize
+        checkSession();
+        switchLanguage('en');
+    </script>
+</body>
+</html>
